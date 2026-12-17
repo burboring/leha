@@ -11,6 +11,11 @@
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
   var fmt = function(p){var d=p.replace(/\D/g,'');return d.length===11?'+7 ('+d.slice(1,4)+') '+d.slice(4,7)+'-'+d.slice(7,9)+'-'+d.slice(9):p};
 
+  // hero / name
+  var ph=document.querySelector('.hero__photo'); ph.src=C.photo||'assets/photo.jpg';
+  document.title=C.name+' — '+C.role.toLowerCase();
+  document.querySelector('.hero h1').textContent=C.name; document.querySelector('.hero__role').textContent=C.role;
+  document.querySelector('footer p').textContent=C.name; document.querySelector('footer small').textContent=C.role;
   // booking
   $('#book').href = C.booking; $('#book').target='_blank'; $('#book').rel='noopener';
 

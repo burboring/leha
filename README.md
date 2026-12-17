@@ -6,3 +6,7 @@
 - Фото мастера: положить в `assets/photo.jpg` (вертикальное).
 - Фото работ: в `assets/works/`, пути прописать в `config.js` → `works`.
 - QR-код: `pip install qrcode`, затем `python3 make_qr.py https://адрес-сайта` → `qr.svg` и `qr.png`.
+
+## Админка
+`/admin/` — форма для мастера (данные, соцсети, био, фото, чаевые). Сохраняет правки коммитом в репозиторий через GitHub API,
+сайт обновляется через 1–2 минуты. Нужен ключ доступа GitHub (fine-grained token: репозиторий `leha`, Contents: Read and write) — инструкция на странице входа.
