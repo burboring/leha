@@ -26,7 +26,7 @@ a{color:inherit}
 .hero__ph span{position:absolute;top:34%;left:0;right:0;text-align:center;font:500 15px/1.4 var(--text);color:#cdbfae;letter-spacing:.02em}
 .no-photo .hero__photo{display:none}.no-photo .hero__ph{display:block}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(36,11,18,.35) 0,rgba(36,11,18,0) 20%,rgba(36,11,18,0) 52%,rgba(36,11,18,.78) 80%,rgba(36,11,18,.96) 100%)}
-.hero__body{width:100%;padding:0 44px 56px}
+.hero__body{width:100%;padding:0 24px 56px}
 .hero__role{font:600 15px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:#E8CDBE;margin-bottom:10px}
 .hero h1{font:400 clamp(2.9rem,15vw,4.4rem)/.98 var(--display);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 .hero__cta{display:flex;gap:10px;margin-top:26px}
@@ -50,12 +50,8 @@ a{color:inherit}
 .btn--ink:hover{background:rgba(27,22,19,.07)}
 
 /* ---------- sections ---------- */
-section{padding:44px 42px 8px}
+section{padding:44px 24px 8px}
 h2{font:400 clamp(2.1rem,10.5vw,2.9rem)/1.02 var(--display);color:var(--ink);text-wrap:balance}
-.stitch{height:36px;margin:14px 0 22px;background:var(--red) url(assets/band.svg) 0 0/40px auto repeat-x;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);position:relative;border-radius:2px;box-shadow:inset 0 3px 0 rgba(0,0,0,.18),inset 0 -3px 0 rgba(0,0,0,.18)}
-.stitch.is-in{animation:thread 1.2s var(--ease) both}
-@keyframes thread{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 
 .links{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
 .link{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:14px;min-height:68px;padding:10px 16px 10px 10px;border:2px solid var(--ink);border-radius:16px;text-decoration:none;background:rgba(244,238,226,.55);transition:transform .2s var(--ease),background .2s}
@@ -72,7 +68,7 @@ h2{font:400 clamp(2.1rem,10.5vw,2.9rem)/1.02 var(--display);color:var(--ink);tex
 .about.is-empty{color:var(--ink-soft);border:2px dashed var(--ink-soft);border-radius:16px;padding:20px}
 
 /* gallery */
-.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -42px;padding:4px 42px 18px;scroll-padding:0 42px;scrollbar-width:none}
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:4px 24px 18px;scroll-padding:0 24px;scrollbar-width:none}
 .gallery::-webkit-scrollbar{display:none}
 .work{flex:0 0 74%;aspect-ratio:4/5;scroll-snap-align:center;border:3px solid var(--red);border-radius:6px;outline:2px solid var(--cream);outline-offset:-8px;background:#2b1d17;position:relative;overflow:hidden;padding:0;cursor:pointer}
 .work img{width:100%;height:100%;object-fit:cover;display:block}
@@ -104,18 +100,10 @@ footer small{display:block;margin-top:4px;color:var(--ink-soft);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .star{font-style:normal;color:var(--red);margin-left:2px}
-.legal{max-width:36ch;margin:18px auto 0;padding:0 44px;font:400 13px/1.45 var(--text)!important;color:var(--ink-soft)}
+.legal{max-width:36ch;margin:18px auto 0;padding:0 24px;font:400 13px/1.45 var(--text)!important;color:var(--ink-soft)}
 .btn[hidden]{display:none}
 
-/* ---------- ленты вдоль всей страницы ---------- */
-.page::before,.page::after{content:"";position:absolute;top:0;bottom:0;width:28px;z-index:3;pointer-events:none;
-  background:linear-gradient(90deg,rgba(255,255,255,.0) 0,rgba(255,255,255,.16) 34%,rgba(255,255,255,0) 62%,rgba(0,0,0,.18) 100%),var(--rib) 0 0/28px auto repeat-y;
-  box-shadow:0 0 14px rgba(0,0,0,.35);animation:unroll 1.6s var(--ease) both}
-.page::before{left:0;--rib:url(assets/ribbon-l.svg)}
-.page::after{right:0;--rib:url(assets/ribbon-r.svg);animation-delay:.18s}
-@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 html.lock{overflow:hidden}
-footer .stitch{margin:0 28px 20px}
 
 /* ---------- окно записи ---------- */
 dialog.sheet{border:0;padding:0;margin:0;position:fixed;inset:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bark);color:var(--ink);overflow:hidden}
@@ -159,3 +147,16 @@ details.q p{padding:0 16px 16px;max-width:60ch;color:var(--ink-soft)}
 .pay small{margin:0}
 .tipnote{margin-top:16px;padding:14px;border:2px dashed var(--ink);border-radius:14px;background:var(--cream)}
 .tipnote[hidden]{display:none}
+
+/* ---------- ленты-разделители: от края до края, выезжают с разных сторон ---------- */
+.stitch{height:42px;margin:16px -24px 24px;position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,.24) 100%),url(assets/band-a.svg) 0 0/auto 42px repeat-x;
+  box-shadow:0 5px 10px -4px rgba(36,11,18,.45),0 -2px 6px -4px rgba(36,11,18,.3);clip-path:inset(0 100% 0 0)}
+.stitch.r{background-image:linear-gradient(180deg,rgba(255,255,255,.22) 0,rgba(255,255,255,0) 38%,rgba(0,0,0,0) 62%,rgba(0,0,0,.24) 100%),url(assets/band-b.svg);clip-path:inset(0 0 0 100%)}
+.stitch.is-in{animation:fromL 1.3s var(--ease) both}
+.stitch.r.is-in{animation:fromR 1.3s var(--ease) both}
+@keyframes fromL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fromR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.no-js .stitch,.stitch.static{clip-path:none}
+footer .stitch{margin:0 0 20px}
+@media (prefers-reduced-motion:reduce){.stitch{clip-path:none!important}}

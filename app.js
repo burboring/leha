@@ -134,6 +134,8 @@
 
   // ---------- нитка узора рисуется при появлении ----------
   var st=document.querySelectorAll('.stitch');
+  st.forEach(function(el,i){ if(i%2) el.classList.add('r') });
+  if(!('IntersectionObserver' in window)) st.forEach(function(s){s.classList.add('static')});
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.6});
     st.forEach(function(s){io.observe(s)});
