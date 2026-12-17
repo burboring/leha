@@ -42,10 +42,14 @@
 
   // socials
   $('#links').innerHTML = C.socials.map(function(s){
+    var star=s.meta?'<i class="star">*</i>':'';
     var ico='<span class="link__ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.id]+'</svg></span>';
-    if(!s.url) return '<li><span class="link is-soon">'+ico+'<span><b>'+esc(s.label)+'</b><span>ссылка скоро</span></span></span></li>';
-    return '<li><a class="link" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+ico+'<span><b>'+esc(s.label)+'</b>'+(s.handle?'<span>'+esc(s.handle)+'</span>':'')+'</span>'+ARROW+'</a></li>';
+    if(!s.url) return '<li><span class="link is-soon">'+ico+'<span><b>'+esc(s.label)+star+'</b><span>ссылка скоро</span></span></span></li>';
+    return '<li><a class="link" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+ico+'<span><b>'+esc(s.label)+star+'</b>'+(s.handle?'<span>'+esc(s.handle)+'</span>':'')+'</span>'+ARROW+'</a></li>';
   }).join('');
+
+  if(C.tips.sberUrl){var sb=$('#sber');sb.hidden=false;sb.href=C.tips.sberUrl}
+  if(C.socials.some(function(s){return s.meta})){var lg=$('#legal');lg.hidden=false;lg.textContent='* '+C.metaNote}
 
   // about
   var ab=$('#aboutText'); if(C.about){ab.textContent=C.about}else{ab.classList.add('is-empty');ab.textContent='Здесь будет короткий рассказ о мастере.'}

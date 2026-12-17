@@ -58,10 +58,10 @@
       <div class="tips">
         <p>Спасибо, что цените мою работу. Чаевые можно отправить переводом по номеру телефона через СБП.</p>
         <span class="phone" id="tipPhone"></span>
-        <button class="btn btn--red btn--wide" id="copyPhone" type="button">Скопировать номер</button>
+        <a class="btn btn--red btn--wide" id="sber" href="#" target="_blank" rel="noopener" hidden>Перевести через Сбербанк</a>
+        <button class="btn btn--ink btn--wide" id="copyPhone" type="button" style="margin-top:10px">Скопировать номер</button>
         <ol class="steps">
-          <li><div>Откройте приложение своего банка и выберите перевод по номеру телефона.</div></li>
-          <li><div>Вставьте номер и отправьте перевод.</div></li>
+          <li><div>Сбербанк: нажмите красную кнопку. Другой банк: скопируйте номер и переведите по номеру телефона.</div></li>
           <li><div>В сообщении к переводу напишите слово <button class="chip" id="copyWord" type="button"></button><br><small>Так чаевые не спутают с оплатой услуги.</small></div></li>
         </ol>
         <p class="banks" id="banks" hidden></p>
@@ -72,6 +72,7 @@
   <footer>
     <div class="stitch" aria-hidden="true"></div>
     <p>Алексей Чирков</p><small>Парикмахер</small>
+    <p class="legal" id="legal" hidden></p>
   </footer>
 </div>
 <dialog class="lightbox" id="lightbox"><button type="button" id="lbClose" aria-label="Закрыть">×</button></dialog>
