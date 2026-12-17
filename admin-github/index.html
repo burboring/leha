@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админка визитки</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="wrap">
+  <section id="login" hidden>
+    <h1>Вход в админку</h1>
+    <p class="hint">Здесь мастер меняет данные визитки. Страница открывается только с ключом доступа.</p>
+    <div class="card">
+      <label for="tok">Ключ доступа GitHub</label>
+      <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+      <div class="row" style="margin-top:14px"><button class="btn" id="enter" type="button">Войти</button></div>
+      <p class="msg err" id="loginErr" hidden></p>
+      <details>
+        <summary>Как получить ключ (один раз)</summary>
+        <ol>
+          <li>Зайдите на GitHub под своим аккаунтом и откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>Token name: <code>vizitka</code>. Expiration: <code>1 year</code>.</li>
+          <li>Repository access: <b>Only select repositories</b> → выберите <code>leha</code>.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+          <li>Нажмите <b>Generate token</b>, скопируйте ключ и вставьте выше.</li>
+        </ol>
+        <p class="hint" style="margin-top:8px">Ключ хранится только в этом браузере. Никому его не показывайте. Через год его нужно будет создать заново.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="editor" hidden>
+    <div class="top"><h1>Админка визитки</h1><button class="btn ghost small" id="logout" type="button">Выйти</button></div>
+    <p class="hint">Меняйте данные и нажмите «Сохранить». Сайт обновится через 1–2 минуты.</p>
+    <p class="msg wait" id="loadMsg">Загружаю данные…</p>
+
+    <form id="form" hidden>
+      <h2>Главное</h2>
+      <div class="card">
+        <img class="avatar" id="photoPrev" alt="Фото мастера">
+        <label for="photoFile">Главное фото (вертикальное)</label>
+        <input id="photoFile" type="file" accept="image/*">
+        <label for="name">Имя</label><input id="name" type="text">
+        <label for="role">Профессия</label><input id="role" type="text">
+        <label for="phone">Телефон (для контакта и чаевых)</label><input id="phone" type="tel" placeholder="+79001234567">
+        <label for="booking">Ссылка «Записаться»</label><input id="booking" type="url">
+      </div>
+
+      <h2>Соцсети</h2>
+      <div class="card" id="socials"></div>
+      <label for="metaNote">Сноска внизу сайта (если есть звёздочки)</label>
+      <textarea id="metaNote" style="min-height:90px"></textarea>
+
+      <h2>Обо мне</h2>
+      <div class="card"><textarea id="about"></textarea></div>
+
+      <h2>Примеры работ</h2>
+      <div class="card">
+        <input id="worksFile" type="file" accept="image/*" multiple>
+        <p class="hint" style="margin-top:6px">Можно выбрать сразу несколько фото. Они сожмутся автоматически.</p>
+        <div class="works" id="works"></div>
+      </div>
+
+      <h2>Чаевые</h2>
+      <div class="card">
+        <label for="sberUrl">Ссылка на перевод в Сбербанк</label><input id="sberUrl" type="url">
+        <label for="tipWord">Слово для комментария</label><input id="tipWord" type="text">
+        <label for="banks">Другие банки (через запятую, необязательно)</label><input id="banks" type="text">
+      </div>
+    </form>
+    <p class="msg" id="status" hidden></p>
+  </section>
+</div>
+<div class="bar" id="bar" hidden>
+  <a class="btn ghost" style="background:#fff" href="../" target="_blank" rel="noopener">Открыть сайт</a>
+  <button class="btn" id="save" type="button">Сохранить</button>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>

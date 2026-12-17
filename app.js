@@ -8,33 +8,62 @@
     vk:'<path d="M3.5 8 7 16l3.5-8"/><path d="M14.5 8v8M20.5 8l-4.7 4 4.7 4"/>'
   };
   var ARROW = '<svg class="link__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-  var fmt = function(p){var d=p.replace(/\D/g,'');return d.length===11?'+7 ('+d.slice(1,4)+') '+d.slice(4,7)+'-'+d.slice(7,9)+'-'+d.slice(9):p};
+  var esc = function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var safeUrl = function(u){return /^https?:\/\//i.test(u||'')?u:''};
+  var fmt = function(p){var d=(p||'').replace(/\D/g,'');return d.length===11?'+7 ('+d.slice(1,4)+') '+d.slice(4,7)+'-'+d.slice(7,9)+'-'+d.slice(9):p};
 
-  // hero / name
-  var ph=document.querySelector('.hero__photo'); ph.src=C.photo||'assets/photo.jpg';
+  // ---------- hero: фиксированная высота и плавный параллакс ----------
+  var hero=$('.hero'), ph=$('.hero__photo');
+  ph.src=C.photo||'assets/photo.jpg';
+  var vw=window.innerWidth;
+  function setH(){hero.style.setProperty('--hero-h',Math.max(window.innerHeight,560)+'px')}
+  setH();
+  // высоту пересчитываем только при смене ширины (поворот экрана), а не когда в мобильном браузере прячется адресная строка
+  window.addEventListener('resize',function(){if(window.innerWidth!==vw){vw=window.innerWidth;setH()}});
+  var ticking=false, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function frame(){ticking=false;var y=window.pageYOffset;if(y<0)y=0;if(y<hero.offsetHeight*1.1)ph.style.transform='translate3d(0,'+(y*.2).toFixed(1)+'px,0)'}
+  if(!reduce) window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+
   document.title=C.name+' — '+C.role.toLowerCase();
-  document.querySelector('.hero h1').textContent=C.name; document.querySelector('.hero__role').textContent=C.role;
-  document.querySelector('footer p').textContent=C.name; document.querySelector('footer small').textContent=C.role;
-  // booking
-  $('#book').href = C.booking; $('#book').target='_blank'; $('#book').rel='noopener';
+  $('.hero h1').textContent=C.name; $('.hero__role').textContent=C.role;
+  $('footer p').textContent=C.name; $('footer small').textContent=C.role;
 
-  // phone / vcard / tips
-  var has = !!C.phone;
-  if(has){ $('#phoneLabel').textContent = fmt(C.phone); $('#tipPhone').textContent = fmt(C.phone); }
-  else { $('#phoneLabel').textContent='номер скоро'; $('#tipPhone').textContent='Номер телефона скоро появится'; $('#tipPhone').classList.add('is-empty'); }
-  $('#copyWord').textContent = '«'+C.tips.comment+'»';
-  if(C.tips.banks && C.tips.banks.length){ var b=$('#banks'); b.hidden=false; b.textContent='Получатель: '+C.tips.recipient+'. Принимаем в банках: '+C.tips.banks.join(', ')+'.'; }
-
+  // ---------- общие помощники ----------
   var toast=$('#toast'), tt;
-  function say(t){toast.textContent=t;toast.classList.add('is-on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('is-on')},2200)}
-  function copy(text,msg){
-    function fallback(){var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();say(msg)}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){say(msg)},fallback)}else fallback();
+  function say(t){toast.textContent=t;toast.classList.add('is-on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('is-on')},3200)}
+  function copy(text){
+    return new Promise(function(res){
+      function fb(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();res()}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(res,fb)}else fb();
+    });
   }
-  $('#copyPhone').addEventListener('click',function(){ has?copy(C.phone,'Номер скопирован'):say('Номер пока не указан') });
-  $('#copyWord').addEventListener('click',function(){ copy(C.tips.comment,'Слово скопировано') });
+  var has=!!C.phone, word=(C.tips&&C.tips.comment)||'Чаевые';
 
+  // ---------- запись: окно поверх сайта ----------
+  var book=$('#book'), url=safeUrl(C.booking);
+  book.href=url||'#'; book.target='_blank'; book.rel='noopener';
+  var sheet=$('#sheet'), frameEl=$('#sheetFrame'), bar=$('#sheetBar'), skel=$('#sheetSkel'), fb=$('#sheetFallback'), loaded=false, started=false, slowT, barT;
+  fb.href=url||'#';
+  function barTo(p,ms){bar.firstElementChild.style.transition='transform '+ms+'ms cubic-bezier(.16,1,.3,1)';bar.firstElementChild.style.transform='scaleX('+p+')'}
+  function startLoad(){
+    if(started) return; started=true;
+    bar.classList.add('is-on'); barTo(.08,0); requestAnimationFrame(function(){requestAnimationFrame(function(){barTo(.88,9000)})});
+    slowT=setTimeout(function(){fb.hidden=false;skel.querySelector('p').textContent='Загрузка идёт дольше обычного…'},12000);
+    frameEl.addEventListener('load',function(){
+      loaded=true; clearTimeout(slowT); barTo(1,260);
+      setTimeout(function(){skel.classList.add('is-off');bar.classList.remove('is-on')},320);
+    });
+    frameEl.src=url;
+  }
+  function openSheet(){ if(!url||!sheet.showModal) return false; sheet.showModal(); document.documentElement.classList.add('lock'); startLoad(); try{history.pushState({sheet:1},'')}catch(e){} return true }
+  function closeSheet(fromPop){ if(sheet.open) sheet.close(); document.documentElement.classList.remove('lock'); if(!fromPop&&history.state&&history.state.sheet) history.back() }
+  book.addEventListener('click',function(e){ if(openSheet()) e.preventDefault() });
+  $('#sheetClose').addEventListener('click',function(){closeSheet()});
+  sheet.addEventListener('cancel',function(e){e.preventDefault();closeSheet()});
+  window.addEventListener('popstate',function(){ if(sheet.open) closeSheet(true) });
+
+  // ---------- контакт ----------
+  if(has){ $('#phoneLabel').textContent=fmt(C.phone) } else $('#phoneLabel').textContent='номер скоро';
   $('#vcard').addEventListener('click',function(){
     if(!has){say('Номер пока не указан');return}
     var parts=C.name.split(' '), v=['BEGIN:VCARD','VERSION:3.0','N;CHARSET=UTF-8:'+parts.slice(1).join(' ')+';'+parts[0]+';;;','FN;CHARSET=UTF-8:'+C.name,'TITLE;CHARSET=UTF-8:'+C.role,'TEL;TYPE=CELL:'+C.phone];
@@ -45,21 +74,19 @@
     setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
   });
 
-  // socials
+  // ---------- соцсети ----------
   $('#links').innerHTML = C.socials.map(function(s){
     var star=s.meta?'<i class="star">*</i>':'';
-    var ico='<span class="link__ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.id]+'</svg></span>';
-    if(!s.url) return '<li><span class="link is-soon">'+ico+'<span><b>'+esc(s.label)+star+'</b><span>ссылка скоро</span></span></span></li>';
-    return '<li><a class="link" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+ico+'<span><b>'+esc(s.label)+star+'</b>'+(s.handle?'<span>'+esc(s.handle)+'</span>':'')+'</span>'+ARROW+'</a></li>';
+    var ico='<span class="link__ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.id]+'</svg></span>', u=safeUrl(s.url);
+    if(!u) return '<li><span class="link is-soon">'+ico+'<span><b>'+esc(s.label)+star+'</b><span>ссылка скоро</span></span></span></li>';
+    return '<li><a class="link" href="'+esc(u)+'" target="_blank" rel="noopener">'+ico+'<span><b>'+esc(s.label)+star+'</b>'+(s.handle?'<span>'+esc(s.handle)+'</span>':'')+'</span>'+ARROW+'</a></li>';
   }).join('');
+  if(C.socials.some(function(s){return s.meta})&&C.metaNote){var lg=$('#legal');lg.hidden=false;lg.textContent='* '+C.metaNote}
 
-  if(C.tips.sberUrl){var sb=$('#sber');sb.hidden=false;sb.href=C.tips.sberUrl}
-  if(C.socials.some(function(s){return s.meta})){var lg=$('#legal');lg.hidden=false;lg.textContent='* '+C.metaNote}
-
-  // about
+  // ---------- обо мне ----------
   var ab=$('#aboutText'); if(C.about){ab.textContent=C.about}else{ab.classList.add('is-empty');ab.textContent='Здесь будет короткий рассказ о мастере.'}
 
-  // gallery
+  // ---------- работы ----------
   var g=$('#gallery'), lb=$('#lightbox');
   if(C.works.length){
     g.innerHTML=C.works.map(function(src,i){return '<button class="work" type="button" data-i="'+i+'" aria-label="Открыть работу '+(i+1)+'"><img src="'+esc(src)+'" alt="Работа мастера '+(i+1)+'" loading="lazy"></button>'}).join('');
@@ -67,7 +94,45 @@
     $('#lbClose').addEventListener('click',function(){lb.close()}); lb.addEventListener('click',function(e){if(e.target===lb)lb.close()});
   } else g.innerHTML=[1,2,3,4].map(function(){return '<div class="work is-ph"><span>Фото работ скоро</span></div>'}).join('');
 
-  // stitch bands draw in when reached
+  // ---------- FAQ ----------
+  var fl=$('#faqList');
+  if(C.faq&&C.faq.length){ fl.innerHTML=C.faq.map(function(f){return '<details class="q"><summary>'+esc(f.q)+'</summary><p>'+esc(f.a)+'</p></details>'}).join('');
+    fl.addEventListener('toggle',function(e){ if(e.target.open) fl.querySelectorAll('details[open]').forEach(function(d){if(d!==e.target)d.open=false}) },true);
+  } else $('#faq').hidden=true;
+
+  // ---------- карта ----------
+  var P=C.place, pb=$('#placeBox');
+  if(P&&P.address){
+    var mapSrc=P.orgId?'https://yandex.ru/map-widget/v1/?mode=search&oid='+encodeURIComponent(P.orgId)+'&ol=biz&z=16'+(P.ll?'&ll='+encodeURIComponent(P.ll):''):'';
+    pb.innerHTML=(mapSrc?'<div class="place__map"><iframe title="Карта: '+esc(P.name)+'" data-src="'+esc(mapSrc)+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>':'')+
+      '<p class="place__addr"><b>'+esc(P.name)+'</b><br>'+esc(P.address)+'</p>'+
+      (safeUrl(P.url)?'<a class="btn btn--ink btn--wide" href="'+esc(P.url)+'" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>':'');
+    var fr=pb.querySelector('iframe');
+    if(fr&&'IntersectionObserver' in window){ var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fr.src=fr.dataset.src;mo.disconnect()}},{rootMargin:'400px'}); mo.observe(fr) } else if(fr) fr.src=fr.dataset.src;
+  } else $('#place').hidden=true;
+
+  // ---------- чаевые ----------
+  document.querySelector('.tipword').textContent=word;
+  var T=C.tips||{}, pl=$('#paylist'), methods=[];
+  if(safeUrl(T.sbpUrl)) methods.push({cls:'btn--red',label:'Оплатить через СБП',sub:'выберите свой банк',href:T.sbpUrl});
+  if(safeUrl(T.sberUrl)) methods.push({cls:methods.length?'btn--ink':'btn--red',label:'Сбербанк',sub:'откроется перевод',href:T.sberUrl});
+  pl.innerHTML=methods.map(function(m,i){return '<a class="btn '+m.cls+' btn--wide pay" data-i="'+i+'" href="'+esc(m.href)+'" target="_blank" rel="noopener">'+esc(m.label)+'<small>'+esc(m.sub)+'</small></a>'}).join('')+
+    '<button class="btn btn--ink btn--wide pay" id="payOther" type="button">'+(methods.length?'Другой банк':'Перевести по номеру')+'<small>'+(has?esc(fmt(C.phone)):'номер скоро')+', номер скопируется</small></button>';
+  pl.addEventListener('click',function(e){
+    var a=e.target.closest('a.pay');
+    if(a){ copy(word).then(function(){say('Слово «'+word+'» скопировано. Вставьте его в сообщение к переводу.')}) ; return } // переход по ссылке идёт своим ходом
+    if(e.target.closest('#payOther')){
+      if(!has){say('Номер пока не указан');return}
+      copy(C.phone).then(function(){
+        var n=$('#tipNote');n.hidden=false;
+        n.innerHTML='Номер <b>'+esc(fmt(C.phone))+'</b> скопирован. Переведите по номеру телефона в приложении своего банка, а в сообщении напишите слово <button class="chip" id="copyWord" type="button">«'+esc(word)+'»</button>';
+        say('Номер скопирован. Теперь слово «'+word+'» нужно вставить в сообщение к переводу.');
+      });
+    }
+  });
+  $('#tipNote').addEventListener('click',function(e){if(e.target.closest('#copyWord'))copy(word).then(function(){say('Слово «'+word+'» скопировано')})});
+
+  // ---------- нитка узора рисуется при появлении ----------
   var st=document.querySelectorAll('.stitch');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.6});
