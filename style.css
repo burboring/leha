@@ -160,3 +160,10 @@ details.q p{padding:0 16px 16px;max-width:60ch;color:var(--ink-soft)}
 .no-js .stitch,.stitch.static{clip-path:none}
 footer .stitch{margin:0 0 20px}
 @media (prefers-reduced-motion:reduce){.stitch{clip-path:none!important}}
+
+.privacy{max-width:38ch;margin:14px auto 0;padding:0 24px;font:400 13px/1.45 var(--text);color:var(--ink-soft)}
+.sheet__note{padding:8px 18px;background:var(--cream);border-bottom:1px solid var(--ink);font:500 13px/1.35 var(--text);color:var(--ink-soft)}
+.place__ph{font-size:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:0;cursor:pointer;
+  background:var(--red-deep) url(assets/band-a.svg) 0 0/auto 42px;color:var(--cream);font:700 18px var(--text);text-shadow:none}
+.place__ph::before{content:"Показать карту";background:var(--night);padding:12px 22px;border-radius:999px;font:700 18px var(--text)}
+.place__ph small{font:500 13px var(--text);background:var(--night);padding:6px 12px;border-radius:999px}

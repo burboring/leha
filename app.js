@@ -107,8 +107,12 @@
     pb.innerHTML=(mapSrc?'<div class="place__map"><iframe title="Карта: '+esc(P.name)+'" data-src="'+esc(mapSrc)+'" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>':'')+
       '<p class="place__addr"><b>'+esc(P.name)+'</b><br>'+esc(P.address)+'</p>'+
       (safeUrl(P.url)?'<a class="btn btn--ink btn--wide" href="'+esc(P.url)+'" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>':'');
-    var fr=pb.querySelector('iframe');
-    if(fr&&'IntersectionObserver' in window){ var mo=new IntersectionObserver(function(es){if(es[0].isIntersecting){fr.src=fr.dataset.src;mo.disconnect()}},{rootMargin:'400px'}); mo.observe(fr) } else if(fr) fr.src=fr.dataset.src;
+    var holder=pb.querySelector('.place__map');
+    if(holder){
+      var src=holder.querySelector('iframe').dataset.src, title=holder.querySelector('iframe').title;
+      holder.innerHTML='<button class="place__ph" type="button" aria-label="Показать карту"><small>Карта загрузится с сервиса Яндекс Карты</small></button>';
+      holder.firstChild.addEventListener('click',function(){holder.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="no-referrer-when-downgrade"></iframe>'});
+    }
   } else $('#place').hidden=true;
 
   // ---------- чаевые ----------
