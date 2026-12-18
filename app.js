@@ -112,10 +112,10 @@
       var src=holder.querySelector('iframe').dataset.src, title=holder.querySelector('iframe').title;
       holder.innerHTML='<button class="place__ph" type="button" aria-label="Показать карту"><small>Карта загрузится с сервиса Яндекс Карты</small></button>';
       var loaded=false;
-      function loadMap(){if(loaded)return;loaded=true;holder.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="no-referrer-when-downgrade"></iframe>'}
+      function loadMap(){if(loaded)return;loaded=true;['https://yandex.ru','https://maps.yastatic.net','https://core-renderer-tiles.maps.yandex.net'].forEach(function(h){var l=document.createElement('link');l.rel='preconnect';l.href=h;document.head.appendChild(l)});holder.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="no-referrer-when-downgrade"></iframe>'}
       holder.firstChild.addEventListener('click',loadMap);
       if('IntersectionObserver' in window){
-        var mo=new IntersectionObserver(function(en){if(en[0].isIntersecting){mo.disconnect();loadMap()}},{rootMargin:'400px 0px'});
+        var mo=new IntersectionObserver(function(en){if(en[0].isIntersecting){mo.disconnect();loadMap()}},{rootMargin:'2200px 0px'});
         mo.observe(holder);
       } else loadMap();
     }
