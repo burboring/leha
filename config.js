@@ -45,8 +45,8 @@ window.CARD = {
     "assets/works/1797582775319-0.jpg",
     "assets/works/1797582775363-1.jpg",
     "assets/works/1797582775412-2.jpg",
-    "assets/works/1797582775457-3.jpg",
-    "assets/works/1797582775495-4.jpg"
+    "assets/works/1797582775495-4.jpg",
+    "assets/works/1797582775457-3.jpg"
   ],
   "tips": {
     "recipient": "Алексей Ч.",
