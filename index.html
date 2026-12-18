@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Алексей Чирков — парикмахер</title>
+<meta name="description" content="Парикмахер Алексей Чирков: онлайн-запись, контакты, соцсети и примеры работ.">
+<meta name="theme-color" content="#241913">
+<meta property="og:title" content="Алексей Чирков — парикмахер">
+<meta property="og:description" content="Запись, контакты, соцсети и примеры работ.">
+<link rel="preload" href="assets/fonts/ruslan-display-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6e9eea16">
+</head>
+<body>
+<div class="page">
+  <header class="hero" id="top">
+    <img class="hero__photo" alt="Алексей Чирков, парикмахер" fetchpriority="high" onerror="document.querySelector('.hero').classList.add('no-photo')">
+    <div class="hero__ph" aria-hidden="true"><span>Здесь будет фото мастера</span></div>
+    <div class="hero__body">
+      <p class="hero__role">Парикмахер</p>
+      <h1>Алексей Чирков</h1>
+      <div class="hero__cta">
+        <a class="btn btn--red" id="book" href="#">Записаться</a>
+        <a class="btn btn--glass" href="#tips">Оставить чаевые</a>
+      </div>
+    </div>
+  </header>
+  <div class="edge" aria-hidden="true"></div>
+
+  <main>
+    <section id="about">
+      <h2>Обо мне</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <p class="about" id="aboutText"></p>
+    </section>
+
+    <section id="contacts">
+      <h2>Соцсети и контакты</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <button class="btn btn--red btn--wide" id="vcard" type="button">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/><path d="M19 3v5M16.5 5.5h5"/></svg>
+        <span>Добавить в контакты<small id="phoneLabel"></small></span>
+      </button>
+      <ul class="links" id="links"></ul>
+    </section>
+
+    <section id="works">
+      <h2>Примеры работ</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="faq">
+      <h2>Частые вопросы</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <div class="faq" id="faqList"></div>
+    </section>
+
+    <section id="place">
+      <h2>Где я работаю</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <div class="place" id="placeBox"></div>
+    </section>
+
+    <section id="tips">
+      <h2>Чаевые</h2>
+      <div class="stitch" aria-hidden="true"></div>
+      <div class="tips">
+        <p>Спасибо, что цените мою работу! Выберите, как вам удобнее отправить чаевые. Слово «<span class="tipword"></span>» для сообщения к переводу скопируется само, останется его вставить.</p>
+        <div class="paylist" id="paylist"></div>
+        <p class="tipnote" id="tipNote" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="stitch" aria-hidden="true"></div>
+    <p>Алексей Чирков</p><small>Парикмахер</small>
+    <p class="legal" id="legal" hidden></p>
+    <p class="privacy">Этот сайт не собирает и не хранит данные посетителей: на нём нет форм, cookie и счётчиков. Запись проходит напрямую в сервисе YCLIENTS. Карту показывает Яндекс: когда она загружается, Яндекс видит адрес устройства посетителя.</p>
+  </footer>
+</div>
+<dialog class="sheet" id="sheet" aria-label="Онлайн-запись">
+  <div class="sheet__load" id="sheetBar" aria-hidden="true"><i></i></div>
+  <div class="sheet__top"><b>Онлайн-запись</b><button type="button" id="sheetClose" aria-label="Закрыть">Закрыть</button></div>
+  <p class="sheet__note">Запись идёт напрямую в YCLIENTS. Этот сайт ваши данные не получает.</p>
+  <div class="sheet__body">
+    <div class="sheet__skel" id="sheetSkel" role="status" aria-live="polite">
+      <svg class="cal" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="shim" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="calclip"><rect x="10" y="16" width="76" height="70" rx="12"/></clipPath></defs>
+        <rect x="10" y="16" width="76" height="70" rx="12" fill="#AD1530"/><rect x="10" y="16" width="76" height="22" rx="12" fill="#7A0D20"/><rect x="10" y="30" width="76" height="8" fill="#7A0D20"/>
+        <rect x="26" y="8" width="7" height="16" rx="3.5" fill="#F4EEE2"/><rect x="63" y="8" width="7" height="16" rx="3.5" fill="#F4EEE2"/>
+        <g fill="#F4EEE2" opacity=".9"><rect x="20" y="46" width="12" height="10" rx="3"/><rect x="42" y="46" width="12" height="10" rx="3"/><rect x="64" y="46" width="12" height="10" rx="3"/><rect x="20" y="64" width="12" height="10" rx="3"/><rect x="42" y="64" width="12" height="10" rx="3"/></g>
+        <g clip-path="url(#calclip)"><rect class="shim" x="-60" y="0" width="60" height="96" fill="url(#shim)" transform="skewX(-18)"/></g></svg>
+      <p>Открываю запись…</p>
+      <a class="btn btn--ink" id="sheetFallback" href="#" target="_blank" rel="noopener" hidden>Открыть запись в новой вкладке</a>
+    </div>
+    <iframe id="sheetFrame" title="Онлайн-запись YCLIENTS" allow="payment"></iframe>
+  </div>
+</dialog>
+<dialog class="lightbox" id="lightbox"><button type="button" id="lbClose" aria-label="Закрыть">×</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="config.js?v=2d07fe02"></script>
+<script src="app.js?v=f03d2fbe"></script>
+</body>
+</html>

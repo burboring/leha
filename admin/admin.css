@@ -1,0 +1,39 @@
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 800;font-display:swap;src:url("../assets/fonts/golos-text-cyrillic.woff2") format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Golos Text";font-style:normal;font-weight:400 800;font-display:swap;src:url("../assets/fonts/golos-text-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Ruslan Display";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/ruslan-display-cyrillic.woff2") format("woff2");unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:"Ruslan Display";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/ruslan-display-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--bark:#E9E5DB;--ink:#1B1613;--soft:#4A413B;--red:#AD1530;--cream:#F4EEE2;--line:#cfc7b8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bark);color:var(--ink);font:400 16px/1.45 "Golos Text",system-ui,sans-serif;padding:0 0 150px}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px}
+h1{font:400 2rem/1.05 "Ruslan Display",serif;margin:6px 0 4px}
+h2{font:400 1.45rem/1.1 "Ruslan Display",serif;margin:30px 0 12px}
+p.hint,.hint{color:var(--soft);font-size:14px}
+.card{background:#fff8;border:2px solid var(--ink);border-radius:16px;padding:16px;margin-top:12px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=url],input[type=tel],input[type=password],textarea{width:100%;font:inherit;padding:12px 13px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 18px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:var(--cream);font:700 16px "Golos Text",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.small{min-height:40px;padding:8px 12px;font-size:14px}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:10px}
+.check input{width:22px;height:22px;accent-color:var(--red)}
+.soc{border-top:1px dashed var(--line);padding-top:6px;margin-top:10px}.soc:first-child{border:0;margin:0}
+.soc b{font-size:17px}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.work{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.work img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.work .row{padding:8px;gap:6px}
+.avatar{width:120px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:2px solid var(--ink);display:block;margin-bottom:10px}
+.bar{position:fixed;left:0;right:0;bottom:64px;background:var(--ink);border-radius:18px 18px 0 0;padding:12px 18px 12px;display:flex;justify-content:center;gap:10px;z-index:5}
+.bar .btn{flex:1;max-width:520px}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600}
+.msg.ok{background:#dff0dd;border:2px solid #2d6a2d}.msg.err{background:#f8dcdc;border:2px solid var(--red)}.msg.wait{background:#fff;border:2px solid var(--ink)}
+details{margin-top:14px}summary{font-weight:700;cursor:pointer}
+ol{padding-left:20px;margin-top:8px}ol li{margin-bottom:6px}
+code{background:#0001;padding:1px 5px;border-radius:5px;font-size:14px}
+[hidden]{display:none!important}

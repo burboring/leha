@@ -1,0 +1,4 @@
+# Публикуем только файлы сайта (без заметок, PHP-версии админки и архивов)
+[build]
+  command = "mkdir -p out && cp -r index.html style.css app.js config.js assets admin _headers out/"
+  publish = "out"

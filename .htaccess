@@ -1,0 +1,10 @@
+# Для своего хостинга: данные визитки и страница всегда свежие, остальное кэшируется надолго (ссылки с версией ?v=)
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|config\.js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|svg|woff2|jpg)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
+Options -Indexes
