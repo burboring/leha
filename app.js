@@ -101,6 +101,24 @@
   } else $('#faq').hidden=true;
 
   // ---------- карта ----------
+
+  // карта на телефоне: одним пальцем страница прокручивается, карта двигается двумя
+  function lockMap(h){
+    var lock=document.createElement('div'),hint=document.createElement('div'),t1,t2;
+    lock.className='place__lock';hint.className='place__hint';
+    hint.textContent='Двигайте карту двумя пальцами';
+    h.appendChild(lock);h.appendChild(hint);
+    function say(txt){hint.textContent=txt;hint.classList.add('on');clearTimeout(t1);t1=setTimeout(function(){hint.classList.remove('on')},1800)}
+    function relock(){lock.style.pointerEvents='';h.classList.remove('is-live')}
+    lock.addEventListener('touchstart',function(e){
+      if(e.touches.length>=2){
+        lock.style.pointerEvents='none';h.classList.add('is-live');
+        say('Карта включена: коснитесь её и двигайте');
+        clearTimeout(t2);t2=setTimeout(relock,8000);
+      } else say('Двигайте карту двумя пальцами');
+    },{passive:true});
+    document.addEventListener('touchstart',function(e){if(!h.contains(e.target)&&h.classList.contains('is-live')){clearTimeout(t2);relock()}},{passive:true});
+  }
   var P=C.place, pb=$('#placeBox');
   if(P&&P.address){
     var mapSrc=P.orgId?'https://yandex.ru/map-widget/v1/?mode=search&oid='+encodeURIComponent(P.orgId)+'&ol=biz&z=16'+(P.ll?'&ll='+encodeURIComponent(P.ll):''):'';
@@ -112,7 +130,8 @@
       var src=holder.querySelector('iframe').dataset.src, title=holder.querySelector('iframe').title;
       holder.innerHTML='<button class="place__ph" type="button" aria-label="Показать карту"><small>Карта загрузится с сервиса Яндекс Карты</small></button>';
       var loaded=false;
-      function loadMap(){if(loaded)return;loaded=true;['https://yandex.ru','https://maps.yastatic.net','https://core-renderer-tiles.maps.yandex.net'].forEach(function(h){var l=document.createElement('link');l.rel='preconnect';l.href=h;document.head.appendChild(l)});holder.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="no-referrer-when-downgrade"></iframe>'}
+      function loadMap(){if(loaded)return;loaded=true;['https://yandex.ru','https://maps.yastatic.net','https://core-renderer-tiles.maps.yandex.net'].forEach(function(h){var l=document.createElement('link');l.rel='preconnect';l.href=h;document.head.appendChild(l)});holder.innerHTML='<iframe title="'+esc(title)+'" src="'+esc(src)+'" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+        if(window.matchMedia&&matchMedia('(pointer:coarse)').matches) lockMap(holder)}
       holder.firstChild.addEventListener('click',loadMap);
       if('IntersectionObserver' in window){
         var mo=new IntersectionObserver(function(en){if(en[0].isIntersecting){mo.disconnect();loadMap()}},{rootMargin:'2200px 0px'});
