@@ -110,26 +110,34 @@
     var body={message:msg,content:b64,branch:branch}; if(fileSha) body.sha=fileSha;
     return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'PUT',body:JSON.stringify(body)});
   }
+  // один коммит на всё сохранение, чтобы сайт пересобирался один раз
+  function commitAll(files,dels,msg){
+    var base='/repos/'+OWNER+'/'+REPO, ref='/git/ref/heads/'+branch, headSha, treeSha, blobs={};
+    var post=function(u,b,m){return api(base+u,{method:m||'POST',body:JSON.stringify(b)})};
+    return api(base+ref).then(function(r){headSha=r.object.sha;return api(base+'/git/commits/'+headSha)})
+    .then(function(c){treeSha=c.tree.sha;
+      return files.reduce(function(p,f){return p.then(function(){return post('/git/blobs',{content:f.b64,encoding:'base64'}).then(function(b){blobs[f.path]=b.sha})})},Promise.resolve())})
+    .then(function(){
+      var tree=files.map(function(f){return {path:f.path,mode:'100644',type:'blob',sha:blobs[f.path]}})
+        .concat(dels.map(function(d){return {path:d,mode:'100644',type:'blob',sha:null}}));
+      return post('/git/trees',{base_tree:treeSha,tree:tree})})
+    .then(function(t){return post('/git/commits',{message:msg,tree:t.sha,parents:[headSha]})})
+    .then(function(c){return post('/git/refs/heads/'+branch,{sha:c.sha},'PATCH')})
+    .then(function(){return blobs});
+  }
   function save(){
     collect();
     if(cfg.phone && !/^\+?\d{10,15}$/.test(cfg.phone)){status('Проверьте телефон: нужно 10–15 цифр, например +79001234567','err');return}
     var btn=$('#save'); btn.disabled=true; status('Сохраняю…','wait');
-    var chain=Promise.resolve();
-    Object.keys(newFiles).forEach(function(p){chain=chain.then(function(){return put(p,newFiles[p].b64,'Админка: добавлено фото')})});
-    if(newPhoto){ var pp='assets/photo-'+Date.now()+'.jpg'; chain=chain.then(function(){return put(pp,newPhoto.b64,'Админка: новое главное фото')}).then(function(){cfg.photo=pp}) }
-    chain=chain.then(function(){
-      var json='// Файл редактируется админкой (/admin/). Можно править и руками, но оставляйте формат JSON.\nwindow.CARD = '+JSON.stringify(cfg,null,2)+';\n';
-      return put('config.js',enc(json),'Админка: обновлены данные визитки',sha);
-    }).then(function(r){
-      sha=r.content.sha; newFiles={}; newPhoto=null;
-      // удаляем убранные фото (не критично, если не получится)
-      return removed.reduce(function(p,path){return p.then(function(){
-        return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path+'?ref='+encodeURIComponent(branch)).then(function(f){
-          return api('/repos/'+OWNER+'/'+REPO+'/contents/'+path,{method:'DELETE',body:JSON.stringify({message:'Админка: удалено фото',sha:f.sha,branch:branch})});
-        }).catch(function(){});
-      })},Promise.resolve()).then(function(){removed=[]});
-    }).then(function(){ status('Готово! Сайт обновится через 1–2 минуты.','ok'); fill() })
-    .catch(function(e){
+    var files=[];
+    Object.keys(newFiles).forEach(function(p){files.push({path:p,b64:newFiles[p].b64})});
+    if(newPhoto){ var pp='assets/photo-'+Date.now()+'.jpg'; files.push({path:pp,b64:newPhoto.b64}); cfg.photo=pp }
+    var json='// Файл редактируется админкой (/admin/). Можно править и руками, но оставляйте формат JSON.\nwindow.CARD = '+JSON.stringify(cfg,null,2)+';\n';
+    files.push({path:'config.js',b64:enc(json)});
+    commitAll(files,removed.slice(),'Админка: обновлены данные визитки').then(function(blobs){
+      sha=blobs['config.js']; newFiles={}; newPhoto=null; removed=[];
+      status('Готово! Сайт обновится через 1–2 минуты.','ok'); fill()
+    }).catch(function(e){
       status(e.status===409||e.status===422?'Данные на сайте успели измениться. Обновите страницу и повторите правку.':'Не удалось сохранить: '+e.message,'err');
     }).then(function(){btn.disabled=false});
   }
